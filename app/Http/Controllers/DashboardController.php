@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Pengaduan;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -21,8 +21,9 @@ class DashboardController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function dashboard ()
     {
-        return view('home');
+        $pengaduan = Pengaduan::all();
+        return view('dashboard', compact('pengaduan'));
     }
 }

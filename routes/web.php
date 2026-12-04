@@ -2,15 +2,19 @@
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Models\Pengaduan;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 
+
+// login
 Route::get('/', function () {
     return view('auth.login');
 });
 
-Route::get('/pengaduan', function () {
-    return view('home');
-});
-
+// home pengguna
 Auth::routes();
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashoard');
+Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+ 
