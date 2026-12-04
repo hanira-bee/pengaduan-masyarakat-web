@@ -15,6 +15,8 @@ Route::get('/', function () {
 // home pengguna
 Auth::routes();
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home.create', [HomeController::class, 'create'])->name('home.create');
+Route::post('/home.store', [HomeController::class, 'store'])->name('home.store');
 
 Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
  
