@@ -13,8 +13,6 @@ return new class extends Migration
     {
         Schema::create('pengaduans', function (Blueprint $table) {
             $table->id();
-            // $table->foreignId('user_id');
-            // $table->foreignId('pengguna_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('pengguna_id');
             $table->string('judul_pengaduan');
