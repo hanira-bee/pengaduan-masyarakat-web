@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('pengaduans', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('pengguna_id');
             $table->string('judul_pengaduan');
             $table->date('tgl_lapor');
