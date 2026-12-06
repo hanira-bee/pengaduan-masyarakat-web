@@ -22,10 +22,10 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        $this->call([
-            UserSeeder::class,
-            PenggunaSeeder::class,
-            PengaduanSeeder::class,
-        ]);
+        // $this->call([
+        //     UserSeeder::class,
+        //     PenggunaSeeder::class,
+        //     PengaduanSeeder::class,
+        // ]);
     }
 }

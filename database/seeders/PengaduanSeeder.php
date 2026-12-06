@@ -16,6 +16,6 @@ class PengaduanSeeder extends Seeder
      */
     public function run(): void
     {
-        Pengaduan::factory(5)->create();
+        // Pengaduan::factory(5)->create();
     }
 }
