@@ -14,6 +14,7 @@ use App\Http\Controllers\PengaduanController;
 // halaman pengguna
 Route::get('/', [PenggunaController::class, 'index'])->name('index');
 Route::post('/index.store', [PenggunaController::class, 'store'])->name('index.store');
+Route::get('/index.store', [PengaduanController::class, 'store'])->name('index.store');
 
 // halaman pengaduan
 Route::get('/pengaduan', [PengaduanController::class, 'pengaduan'])->name('pengaduan');

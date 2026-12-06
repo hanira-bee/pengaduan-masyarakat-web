@@ -7,13 +7,24 @@
 @section('content')
     <div>
         <div class="container">
-            <div class="card">
+            {{-- pesan sukses --}}
+            @if ($message = Session::get('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ $message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
+            {{-- PENGGUNA --}}
+            <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="card-title my-2">Isi Nama lebih dulu</h4>
                 </div>
+
                 <div class="card-body">
                     <form action="{{ route('index.store') }}" method="POST">
                         @csrf
+                        {{-- nama pengguna --}}
                         <div class="form-group my-2 ">
                             <label for="nama_pengguna">Nama</label>
                             <input type="text" class="form-control @error('nama_pengguna') is-invalid @enderror"
@@ -23,13 +34,82 @@
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>
+
                         <div class="my-2 d-flex justify-content-between">
                             <button class="btn btn-primary" type="submit">Simpan Data</button>
                         </div>
                     </form>
-                    <div class="card-pengaduan my-14">
-                        <a href="{{  route('pengaduan') }}" class="btn btn-primary">Buat Pengaduan</a>
-                    </div>
                 </div>
             </div>
-        @endsection
+
+            {{-- PENGADUAN --}}
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title my-2">Isi Pengaduan Disini</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('pengaduan.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group my-2">
+                            <label for="judul_pengaduan">Judul Pengaduan</label>
+                            <input type="text" class="form-control" id="judul_pengaduan" name="judul_pengaduan"
+                                placeholder="Masukkan judul pengaduan anda..." value="{{ old('judul_pengaduan') }}" required
+                                autofocus>
+                        </div>
+
+                        <div class="form-group my-2">
+                            <label for="tgl_lapor">Tanggal Lapor</label>
+                            <input type="datetime-local" class="form-control" id="tgl_lapor" name="tgl_lapor"
+                                value="{{ old('tgl_lapor') }}" required autofocus>
+                        </div>
+
+                        <div class="form-group my-2">
+                            <label for="kategori">Kategori</label>
+                            <select class="form-control" id="kategori" name="kategori" required autofocus>
+                                <option value="">Pilih Kategori</option>
+                                <option value="fasilitas_rusak">Fasilitas Rusak</option>
+                                <option value="kebersihan">Kebersihan</option>
+                                <option value="laka_lantas">Laka lantas</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group my-2">
+                            <label for="status_laporan" hidden>Status Laporan</label>
+                            <select name="status_laporan" id="status_laporan" class="form-control" hidden>
+                                <option value="diterima" selected>Diterima</option>
+                                <option value="proses">Proses</option>
+                                <option value="selesai">Selesai</option>
+                                <option value="ditolak">Ditolak</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group my-2">
+                            <label for="lokasi">Lokasi</label>
+                            <input type="url" class="form-control" id="lokasi" name="lokasi"
+                                placeholder="Masukkan lokasi pengaduan anda atau link url gmaps..."
+                                value="{{ old('lokasi') }}" required autofocus>
+                        </div>
+
+                        <div class="form-group my-2">
+                            <label for="deskripsi">Deskripsi</label>
+                            <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3"
+                                placeholder="Masukkan deskripsi pengaduan anda..." value="{{ old('deskripsi') }}" required autofocus></textarea>
+                        </div>
+
+                        <div class="form-group my-2">
+                            <label for="lampiran">Lampiran</label>
+                            <input type="file" class="form-control" id="lampiran" name="lampiran"
+                                value="{{ old('lampiran') }}" required autofocus>
+                        </div>
+
+                        <div class="my-2 d-flex justify-content-between">
+                            <button class="btn btn-primary" type="submit">Simpan Data</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

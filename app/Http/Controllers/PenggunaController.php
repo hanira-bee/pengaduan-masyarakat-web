@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Pengguna;
+use App\Models\Pengaduan;
+use App\Models\User;
 
 class PenggunaController extends Controller
 {
@@ -22,6 +26,6 @@ class PenggunaController extends Controller
             'nama_pengguna' => $request->nama_pengguna,
         ]);
 
-        return redirect('/');
+        return redirect('/')->with('success', 'Nama anda berhasil disimpan.');
     }
 }
