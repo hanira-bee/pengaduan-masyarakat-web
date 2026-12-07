@@ -22,7 +22,7 @@
                 </div>
 
                 <div class="card-body">
-                    <form action="{{ route('index.store') }}" method="POST">
+                    <form action="{{ route('pengguna.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         {{-- nama pengguna --}}
                         <div class="form-group my-2 ">
@@ -48,8 +48,28 @@
                     <h4 class="card-title my-2">Isi Pengaduan Disini</h4>
                 </div>
                 <div class="card-body">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->keys() as $field)
+                                    <li>Kolom bermasalah: <strong>{{ $field }}</strong></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
                     <form action="{{ route('pengaduan.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
+                        <div class="form-group my-2">
+                            <label for="pengguna_id">Pilih Nama</label>
+                            <select class="form-control" name="pengguna_id" id="pengguna_id" required>
+                                <option value="">Pilih Nama</option>
+                                @foreach ($penggunas as $pengguna)
+                                    <option value="{{ $pengguna->id }}">{{ $pengguna->nama_pengguna }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <div class="form-group my-2">
                             <label for="judul_pengaduan">Judul Pengaduan</label>
                             <input type="text" class="form-control" id="judul_pengaduan" name="judul_pengaduan"
@@ -59,7 +79,7 @@
 
                         <div class="form-group my-2">
                             <label for="tgl_lapor">Tanggal Lapor</label>
-                            <input type="datetime-local" class="form-control" id="tgl_lapor" name="tgl_lapor"
+                            <input type="date" class="form-control" id="tgl_lapor" name="tgl_lapor"
                                 value="{{ old('tgl_lapor') }}" required autofocus>
                         </div>
 

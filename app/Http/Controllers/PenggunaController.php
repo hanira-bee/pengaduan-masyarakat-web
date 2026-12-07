@@ -13,7 +13,8 @@ class PenggunaController extends Controller
 {
     public function index()
     {
-        return view('index');
+        $penggunas = Pengguna::all();
+        return view('index', compact('penggunas'));
     }
 
     public function store(Request $request)
