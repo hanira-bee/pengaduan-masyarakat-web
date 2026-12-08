@@ -21,36 +21,41 @@
                                 </div>
                             @endsession
 
-                            <div class="row gy-2 overflow-hidden">
-                                <div class="col-12">
-                                    <div class="form-floating mb-3">
-                                        <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                            name="email" id="email" placeholder="example@xyz.com" required>
-                                        <label for="email" class="form-label">{{ __('Email ') }}</label>
-                                    </div>
+                            <div class="row mb-3">
+                                <label for="email"
+                                    class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}
+                                </label>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                        name="email" id="email" value="{{ old('email') }}" placeholder="example@xyz.com" required>
                                     @error('email')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
                                     @enderror
                                 </div>
-                                <div class="col-12">
-                                    <div class="form-floating mb-3">
-                                        <input type="password" class="form-control @error('password') is-invalid @enderror"
-                                            name="password" id="password" value="" placeholder="Password" required>
-                                        <label for="password" class="form-label">{{ __('Password') }}</label>
-                                    </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="password"
+                                    class="col-md-4 col-form-label text-md-end">{{ __('Password') }}
+                                </label>
+                                <div class="col-md-6">
+                                    <input type="password" class="form-control @error('password') is-invalid @enderror"
+                                        name="password" id="password" value="" placeholder="Password" required>
                                     @error('password')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
                                     @enderror
                                 </div>
+                            </div>
 
-                                <div class="col-12">
-                                    <div class="d-grid my-3">
-                                        <button class="btn btn-dark btn-lg" type="submit">{{ __('Login') }}</button>
-                                    </div>
+                            <div class="row mb-0">
+                                <div class="col-md-8 offset-md-4">
+                                    <button type="submit" class="btn btn-primary">
+                                        {{ __('Login') }}
+                                    </button>
                                 </div>
                             </div>
                         </form>
