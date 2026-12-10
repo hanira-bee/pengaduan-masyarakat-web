@@ -16,6 +16,9 @@
 
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+
+    {{-- CDN --}}
+    <link href="https://jsdelivr.net" rel="stylesheet">
 </head>
 
 <body>
@@ -51,6 +54,8 @@
             @yield('content')
         </main>
     </div>
+
+    <script src="https://jsdelivr.net"></script>
 </body>
 
 </html>

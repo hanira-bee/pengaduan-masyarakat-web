@@ -115,7 +115,7 @@
                         <div class="form-group my-2">
                             <label for="deskripsi">Deskripsi</label>
                             <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3"
-                                placeholder="Masukkan deskripsi pengaduan anda..." value="{{ old('deskripsi') }}" required autofocus></textarea>
+                                placeholder="Masukkan deskripsi pengaduan anda..." required autofocus>{{ old('deskripsi') }}</textarea>
                         </div>
 
                         <div class="form-group my-2">
